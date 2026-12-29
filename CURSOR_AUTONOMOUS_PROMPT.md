@@ -22,7 +22,7 @@ Build a polished, working, one-day prototype called:
 
 **JEV Flight Lab**
 
-It is a futuristic neon 2D drone game inspired by Flappy Bird.
+It is a futuristic neon 3D-rendered drone game inspired by Flappy Bird.
 
 The central AI demonstration is:
 

@@ -1,6 +1,6 @@
 # JEV Flight Lab
 
-Neon 2D drone prototype demonstrating bounded AI decisions:
+Neon 3D drone prototype demonstrating bounded AI decisions:
 
 ```text
 Game State → Jev → FLAP / WAIT → Game Engine → Telemetry

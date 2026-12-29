@@ -6,7 +6,7 @@
 **Working title:** Autonomous Decision Demo  
 **Prototype target:** One-day Cursor-built web prototype
 
-JEV Flight Lab is a polished, futuristic 2D browser game inspired by Flappy Bird mechanics.
+JEV Flight Lab is a polished, futuristic 3D-rendered browser game inspired by Flappy Bird mechanics.
 
 A small **neon futuristic drone** flies continuously through moving obstacle gates. The game engine owns physics and rendering. **Jev is the tactical decision-maker**: at meaningful decision points it chooses between `FLAP` and `WAIT`.
 
@@ -1130,7 +1130,7 @@ DO NOT implement:
 - WebSockets
 - Kubernetes
 - complex physics
-- 3D rendering
+- 3D engines or libraries, or movement in depth
 - blockchain
 - social features
 - leaderboards requiring a backend
