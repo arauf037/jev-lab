@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { GAME_CONFIG } from "./constants";
+import { maintainGates, seedGates } from "./obstacles";
 import {
   boxFaces,
   createCamera,
+  gateFade,
   isFacingCamera,
   project,
   type Vec3,
@@ -58,6 +61,31 @@ describe("projection", () => {
     for (const value of [point.x, point.y, point.scale, point.depth]) {
       assert.ok(Number.isFinite(value));
     }
+  });
+
+  it("fades gates in and out instead of popping them", () => {
+    const droneX = 200;
+    const cam = createCamera(900, 560, droneX);
+    const step = 6;
+    let gates = seedGates(900, 560, droneX);
+    let spawned = 0;
+    let removed = 0;
+    for (let frame = 0; frame < 600; frame += 1) {
+      for (const gate of gates) gate.x -= step;
+      const next = maintainGates(gates, droneX, 560, 0);
+      for (const gate of next.filter((g) => !gates.includes(g))) {
+        assert.ok(gateFade(cam, gate.x, gate.width) < 0.1);
+        spawned += 1;
+      }
+      for (const gate of gates.filter((g) => !next.includes(g))) {
+        // Its alpha on the last frame it was drawn.
+        assert.ok(gateFade(cam, gate.x + step, gate.width) < 0.1);
+        removed += 1;
+      }
+      gates = next;
+    }
+    assert.ok(spawned > 5 && removed > 5);
+    assert.equal(gateFade(cam, droneX + 100, GAME_CONFIG.gateWidth), 1);
   });
 
   it("shows only the box faces turned toward the camera", () => {

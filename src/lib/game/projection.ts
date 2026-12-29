@@ -121,6 +121,23 @@ export function boxFaces(
   ];
 }
 
+/**
+ * Gate alpha. Far gates dim with depth. A new gate appears about 920 units ahead
+ * and is removed once its right edge is 120 behind the drone, both of which can
+ * be on screen, so it also ramps in and out of those two distances.
+ */
+export function gateFade(cam: Camera, x: number, width: number): number {
+  const center = { x: x + width / 2, y: cam.targetY, z: 0 };
+  const dim = clamp(1 - (project(cam, center).depth - 1000) / 800, 0.35, 1);
+  const rampIn = clamp((920 - (x - cam.targetX)) / 150, 0, 1);
+  const rampOut = clamp((x + width - cam.targetX + 120) / 80, 0, 1);
+  return dim * rampIn * rampOut;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
 function subtract(a: Vec3, b: Vec3): Vec3 {
   return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
 }

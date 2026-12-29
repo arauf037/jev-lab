@@ -1,6 +1,7 @@
 import {
   boxFaces,
   createCamera,
+  gateFade,
   isFacingCamera,
   project,
   type BoxSide,
@@ -118,7 +119,8 @@ function drawPlaneGrid(
   color: string
 ): void {
   const start = state.drone.x - 300;
-  const end = state.drone.x + 2400;
+  // Far enough that the back lines still reach the right edge of a wide canvas.
+  const end = state.drone.x + 6000;
   const nearZ = GRID_DEPTHS[0];
   const farZ = GRID_DEPTHS[GRID_DEPTHS.length - 1];
   const offset = (state.elapsedMs * 0.04) % GRID_SPACING;
@@ -157,8 +159,7 @@ function drawGate(
   const x0 = gate.x;
   const x1 = gate.x + gate.width;
   const centerX = gate.x + gate.width / 2;
-  const { depth } = project(cam, { x: centerX, y: gate.gapCenterY, z: 0 });
-  const fade = Math.max(0.35, Math.min(1, 1 - (depth - 1000) / 800));
+  const fade = gateFade(cam, gate.x, gate.width);
 
   ctx.globalAlpha = opacity * fade;
   ctx.lineWidth = 1.5;
