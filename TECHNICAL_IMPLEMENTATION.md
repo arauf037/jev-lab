@@ -1253,6 +1253,8 @@ renderEffects()
 
 Keep each renderer small.
 
+The 3D look is a perspective projection onto this 2D canvas (`src/lib/game/projection.ts`); the simulation stays on a flat plane.
+
 Example:
 
 ```typescript
@@ -2319,7 +2321,7 @@ Do not optimize for:
 - sophisticated AI planning
 - model fine-tuning
 - reinforcement learning
-- 3D graphics
+- 3D engines or libraries
 - advanced game physics
 
 The goal is:
